@@ -32,6 +32,8 @@ class Orderable_Ask_Review {
 	/**
 	 * Dismiss notice.
 	 *
+	 * @since 1.21.2.1 Only let users who can manage options dismiss the notice.
+	 *
 	 * @return void
 	 */
 	public static function dismiss_notice() {
@@ -43,6 +45,10 @@ class Orderable_Ask_Review {
 
 		check_admin_referer( 'orderable', '_nonce' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		$data            = self::get_review_data();
 		$data['dismiss'] = true;
 
@@ -51,6 +57,7 @@ class Orderable_Ask_Review {
 		$url = remove_query_arg( array( 'orderable_dismiss_review_notice', '_nonce' ) );
 
 		wp_safe_redirect( $url );
+		exit;
 	}
 
 	/**
@@ -106,9 +113,15 @@ class Orderable_Ask_Review {
 	/**
 	 * Show notice.
 	 *
+	 * @since 1.21.2.1 Only show the notice to users who can manage options.
+	 *
 	 * @return void
 	 */
 	public static function show_notice() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		$dismiss_url = admin_url();
 		$review_url  = 'https://wordpress.org/support/plugin/orderable/reviews/#new-post';
 

@@ -1591,10 +1591,16 @@ endwhile;
 
 		/**
 		 * Handle export settings action.
+		 *
+		 * @since 1.21.2.1 Require the manage_options capability and sanitize the option group.
 		 */
 		public static function export_settings() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( esc_html__( 'Action failed.', 'wpsf' ), '', array( 'response' => 403 ) );
+			}
+
 			$_wpnonce     = filter_input( INPUT_GET, '_wpnonce' );
-			$option_group = filter_input( INPUT_GET, 'option_group' );
+			$option_group = sanitize_key( (string) filter_input( INPUT_GET, 'option_group' ) );
 
 			if ( empty( $_wpnonce ) || ! wp_verify_nonce( $_wpnonce, 'wpsf_export_settings' ) ) {
 				wp_die( esc_html__( 'Action failed.', 'wpsf' ) );
@@ -1613,8 +1619,17 @@ endwhile;
 
 		/**
 		 * Import settings.
+		 *
+		 * @since 1.21.2.1 Require the settings page capability, falling back to manage_options.
 		 */
 		public function import_settings() {
+			// Plugins can set another capability for their settings page, for example manage_woocommerce.
+			$capability = ! empty( $this->settings_page['capability'] ) ? $this->settings_page['capability'] : 'manage_options';
+
+			if ( ! current_user_can( $capability ) ) {
+				wp_send_json_error( null, 403 );
+			}
+
 			$_wpnonce     = filter_input( INPUT_POST, '_wpnonce' );
 			$option_group = filter_input( INPUT_POST, 'option_group' );
 			$settings     = filter_input( INPUT_POST, 'settings' );

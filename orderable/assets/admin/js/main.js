@@ -167,6 +167,7 @@
       };
       const data = {
         action: 'orderable_get_onboard_woo_fields',
+        security: window.iconic_onboarding_params ? window.iconic_onboarding_params.nonce : '',
         fields
       };
       $.post(ajaxurl, data).done(function (response) {

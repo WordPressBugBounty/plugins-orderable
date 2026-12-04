@@ -114,6 +114,8 @@ class Orderable_Live_View {
 	/**
 	 * Add to heartbeat response.
 	 *
+	 * @since 1.21.2.1 Only for users who can use the Live Order View.
+	 *
 	 * @param array $response
 	 * @param array $data
 	 *
@@ -121,6 +123,10 @@ class Orderable_Live_View {
 	 */
 	public static function heartbeat_received( $response, $data ) {
 		if ( ! isset( $data['orderable_heartbeat'] ) || 'orderable_live_view' !== $data['orderable_heartbeat'] ) {
+			return $response;
+		}
+
+		if ( ! current_user_can( 'manage_shop_order_terms' ) ) {
 			return $response;
 		}
 

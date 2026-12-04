@@ -262,6 +262,8 @@ class Orderable_Location_Admin {
 	/**
 	 * Save the orderable location data.
 	 *
+	 * @since 1.21.2.1 Require permission to edit the location, or manage_options on the settings screen.
+	 *
 	 * @return void
 	 */
 	public static function save_data() {
@@ -285,6 +287,14 @@ class Orderable_Location_Admin {
 		}
 
 		if ( empty( $_POST ) || ! check_admin_referer( 'orderable_location_save', '_wpnonce_orderable_location' ) ) {
+			return;
+		}
+
+		if ( ! empty( $post ) && 'orderable_locations' === $post->post_type ) {
+			if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+				return;
+			}
+		} elseif ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 

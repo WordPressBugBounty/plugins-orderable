@@ -59,10 +59,16 @@ class Orderable_Onboard_Ajax {
 	/**
 	 * Save dimiss key in wp_options when user dismiss modal
 	 *
+	 * @since 1.21.2.1 Require the manage_options capability.
+	 *
 	 * @return void
 	 */
 	public static function dismiss_modal() {
 		check_ajax_referer( 'iconic-onboard', 'security' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
 
 		$plugin_slug = filter_input( INPUT_POST, 'plugin_slug' );
 
@@ -75,10 +81,16 @@ class Orderable_Onboard_Ajax {
 	/**
 	 * Runs when modal is saved.
 	 *
+	 * @since 1.21.2.1 Require the manage_options capability.
+	 *
 	 * @return void
 	 */
 	public static function save_modal() {
 		check_ajax_referer( 'iconic-onboard', 'security' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
 
 		$plugin_slug = filter_input( INPUT_POST, 'plugin_slug' );
 

@@ -247,8 +247,16 @@ class Orderable_Ajax {
 
 	/**
 	 * Get countries states.
+	 *
+	 * @since 1.21.2.1 Require the onboarding nonce and the manage_options capability.
 	 */
 	public static function get_onboard_woo_fields() {
+		check_ajax_referer( 'iconic-onboard', 'security' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
 		$response = array(
 			'default_country'    => self::get_default_country_options(),
 			'business_address'   => WC()->countries->get_base_address(),

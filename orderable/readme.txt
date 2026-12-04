@@ -4,7 +4,7 @@ Tags: restaurant, food ordering, food menu, food delivery, restaurant menu
 Requires at least: 5.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.21.2
+Stable tag: 1.21.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -207,6 +207,11 @@ Great question. While we haven't tested every WordPress theme, Orderable was des
 Glad you asked! [Orderable Pro](https://orderable.com/?utm_source=orderable&utm_medium=wp.org&utm_campaign=readme) is an optional add-on to Orderable that adds additional revenue increasing features.
 
 == Changelog ==
+**v1.21.2.1** (03 Dec 2026)
+[fix] Onboarding wizard actions and the onboarding settings save now require a valid nonce and the manage options capability
+[fix] The onboarding WooCommerce fields request, settings import and export, Live Order View updates, review notice, location saving and receipt layout duplication now check nonces and capabilities
+[fix] Order Reminders date and time changes are now tied to the viewed order and can only be made by the order's customer, a guest with the order key, or someone who can edit orders
+
 **v1.21.2** (24 Nov 2026)
 [fix] Product add-on options edited in the cart drawer are now checked before the cart line is updated
 [fix] Delivery zone fees reset to 0 on WooCommerce 10.5 and later

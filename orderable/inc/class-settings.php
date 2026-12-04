@@ -340,12 +340,22 @@ class Orderable_Settings {
 
 	/**
 	 * Init onboarding.
+	 *
+	 * @since 1.21.2.1 Reject AJAX requests without a valid onboarding nonce, and users who cannot manage options.
 	 */
 	public static function init_onboarding() {
 		if ( ! self::is_settings_page() || defined( 'WC_DOING_AJAX' ) ) {
 			if ( empty( $_REQUEST['plugin_slug'] ) || 'orderable' !== $_REQUEST['plugin_slug'] ) {
 				return;
 			}
+		}
+
+		if ( wp_doing_ajax() && ! check_ajax_referer( 'iconic-onboard', 'security', false ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
 		}
 
 		include_once ORDERABLE_INC_PATH . 'vendor/iconic-onboard/class-iconic-onboard.php';
@@ -520,12 +530,18 @@ class Orderable_Settings {
 	/**
 	 * Save the onboarding data in database.
 	 *
+	 * @since 1.21.2.1 Require the manage_options capability, validate the email and use the admin email change confirmation.
+	 *
 	 * @param array $result Was the submission a success?
 	 * @param array $fields Submitted fields.
 	 *
 	 * @return bool|array $result
 	 */
 	public static function save_onboard_settings( $result, $fields ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return false;
+		}
+
 		if ( empty( $fields['orderable_settings'] ) ) {
 			return false;
 		}
@@ -579,10 +595,16 @@ class Orderable_Settings {
 		update_option( 'woocommerce_store_city', $city );
 		update_option( 'woocommerce_default_country', $stripped_country_state );
 		update_option( 'woocommerce_store_postcode', $postcode );
-		update_option( 'admin_email', $email );
 
-		// Process opt in
-		if ( $opt_in ) {
+		$email = is_email( $email );
+
+		// Go through WordPress's confirmation flow rather than writing admin_email directly.
+		if ( $email && get_option( 'admin_email' ) !== $email ) {
+			update_option( 'new_admin_email', $email );
+		}
+
+		// Process opt in.
+		if ( $opt_in && $email ) {
 			Orderable_Webhooks::subscribe( $email );
 		}
 
@@ -1046,8 +1068,14 @@ class Orderable_Settings {
 
 	/**
 	 * Maybe opt in based on previous setting.
+	 *
+	 * @since 1.21.2.1 Only for users who can manage options.
 	 */
 	public static function maybe_opt_in() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		$opt_in = get_option( 'orderable_opt_in' );
 
 		// Opt in is only stored in the database if opting in failed.

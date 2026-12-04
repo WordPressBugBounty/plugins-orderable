@@ -1014,6 +1014,8 @@ class Orderable_Receipt_Layouts {
 	/**
 	 * Handle the action to duplicate the receipt layout.
 	 *
+	 * @since 1.21.2.1 Require permission to create receipt layouts and to read the layout.
+	 *
 	 * @return void
 	 */
 	public static function handle_duplicate_action() {
@@ -1036,6 +1038,10 @@ class Orderable_Receipt_Layouts {
 		$receipt_layout_id = absint( $_REQUEST['post'] );
 
 		check_admin_referer( 'orderable_duplicate_' . self::$post_type_key . '_' . $receipt_layout_id );
+
+		if ( ! current_user_can( $post_type_object->cap->create_posts ) || ! current_user_can( 'read_post', $receipt_layout_id ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to duplicate this receipt layout.', 'orderable' ), '', array( 'response' => 403 ) );
+		}
 
 		$receipt_layout = self::get_receipt_layout( $receipt_layout_id, [ 'post_status' => 'any' ] );
 

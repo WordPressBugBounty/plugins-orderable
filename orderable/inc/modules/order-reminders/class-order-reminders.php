@@ -415,7 +415,32 @@ class Orderable_Order_Reminders {
 	}
 
 	/**
+	 * Check if the current user is allowed to change the order: the customer who placed it,
+	 * a guest with the order key from the thank you page, or someone who can edit orders.
+	 *
+	 * @since 1.21.2.1
+	 *
+	 * @param WC_Order $order     The order.
+	 * @param string   $order_key The order key from the URL.
+	 *
+	 * @return bool
+	 */
+	protected static function can_user_update_order( $order, $order_key ) {
+		if ( current_user_can( 'edit_shop_order', $order->get_id() ) ) {
+			return true;
+		}
+
+		if ( $order->get_customer_id() && get_current_user_id() === $order->get_customer_id() ) {
+			return true;
+		}
+
+		return ! empty( $order_key ) && $order->key_is_valid( $order_key );
+	}
+
+	/**
 	 * Update Order date and time.
+	 *
+	 * @since 1.21.2.1 Bind the nonce to the order, and only let the order's customer, a guest with the order key, or someone who can edit orders change it.
 	 *
 	 * @return void
 	 */
@@ -432,13 +457,29 @@ class Orderable_Order_Reminders {
 			return;
 		}
 
-		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_orderable_update_order_date_time'] ) ), 'order_reminders' ) ) {
+		// The nonce is bound to the order that is being viewed.
+		$viewed_order_id = absint( self::is_thankyou_page() ? self::is_thankyou_page() : self::is_my_account_order_page() );
+
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_orderable_update_order_date_time'] ) ), 'order_reminders_' . $viewed_order_id ) ) {
 			return;
 		}
 
 		$order_id = sanitize_text_field( wp_unslash( $_POST['orderable_order_id'] ?? '' ) );
 
 		if ( empty( $order_id ) ) {
+			return;
+		}
+
+		$order = wc_get_order( $order_id );
+
+		if ( empty( $order ) ) {
+			return;
+		}
+
+		// Only update the order that is being viewed, and only if the user is allowed to change it.
+		$order_key = empty( $_GET['key'] ) ? '' : wc_clean( wp_unslash( $_GET['key'] ) );
+
+		if ( $viewed_order_id !== $order->get_id() || ! self::can_user_update_order( $order, $order_key ) ) {
 			return;
 		}
 
@@ -616,7 +657,7 @@ class Orderable_Order_Reminders {
 							</select>
 						</div>
 
-						<?php wp_nonce_field( 'order_reminders', '_orderable_update_order_date_time' ); ?>
+						<?php wp_nonce_field( 'order_reminders_' . $order->get_id(), '_orderable_update_order_date_time' ); ?>
 						<input
 							type="hidden"
 							name="orderable_order_id"
