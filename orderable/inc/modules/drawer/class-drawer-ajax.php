@@ -26,23 +26,27 @@ class Orderable_Drawer_Ajax {
 
 	/**
 	 * Modify cart item qty.
+	 *
+	 * @since 1.21.3 Check the stock of the cart item's own product, not of a posted product ID.
 	 */
 	public static function cart_quantity() {
 		check_ajax_referer( 'orderable_ajax', 'nonce' );
 
-		$product_id    = empty( $_POST['product_id'] ) ? '' : sanitize_text_field( wp_unslash( $_POST['product_id'] ) );
 		$cart_item_key = empty( $_POST['cart_item_key'] ) ? '' : sanitize_text_field( wp_unslash( $_POST['cart_item_key'] ) );
 		$quantity      = filter_input( INPUT_POST, 'quantity', FILTER_SANITIZE_NUMBER_INT );
 
-		if ( empty( $product_id ) || empty( $cart_item_key ) || ! is_numeric( $quantity ) ) {
+		if ( ! $cart_item_key || ! is_numeric( $quantity ) ) {
 			wp_send_json_error();
 		}
 
-		$_product = wc_get_product( $product_id );
+		$cart_item = WC()->cart->get_cart_item( $cart_item_key );
 
-		if ( empty( $_product ) ) {
+		if ( empty( $cart_item['data'] ) ) {
 			wp_send_json_error();
 		}
+
+		// Never trust a posted product ID for the stock checks.
+		$_product = $cart_item['data'];
 
 		$passed_validation        = true;
 		$cart_updated             = false;
@@ -57,7 +61,7 @@ class Orderable_Drawer_Ajax {
 		}
 
 		// We only need to check products managing stock, with a limited stock qty.
-		if ( $_product->managing_stock() || $_product->backorders_allowed() ) {
+		if ( $_product->managing_stock() && ! $_product->backorders_allowed() ) {
 			// Check stock based on all items in the cart and consider any held stock within pending orders.
 			$held_stock = wc_get_held_stock_quantity( $_product, $current_session_order_id );
 
@@ -93,11 +97,23 @@ class Orderable_Drawer_Ajax {
 			wp_send_json_error( null, 400 );
 		}
 
-		$cart_item_key    = sanitize_text_field( wp_unslash( $_POST['cart_item_key'] ) );
-		$product_id       = absint( filter_input( INPUT_POST, 'product_id', FILTER_SANITIZE_NUMBER_INT ) );
-		$attributes       = self::get_attributes();
-		$variation_id     = empty( $attributes ) ? 0 : absint( filter_input( INPUT_POST, 'variation_id', FILTER_SANITIZE_NUMBER_INT ) );
-		$cart_item        = WC()->cart->get_cart_item( $cart_item_key );
+		$cart_item_key = sanitize_text_field( wp_unslash( $_POST['cart_item_key'] ) );
+		$product_id    = absint( filter_input( INPUT_POST, 'product_id', FILTER_SANITIZE_NUMBER_INT ) );
+		$attributes    = self::get_attributes();
+		$variation_id  = empty( $attributes ) ? 0 : absint( filter_input( INPUT_POST, 'variation_id', FILTER_SANITIZE_NUMBER_INT ) );
+		$cart_item     = WC()->cart->get_cart_item( $cart_item_key );
+
+		if ( $cart_item ) {
+			$attributes = Orderable_Ajax::get_valid_variation_attributes( $cart_item['product_id'], $variation_id, $attributes );
+
+			// A variation line is never replaced by its parent product when the posted attributes are not valid.
+			if ( ! $attributes && ! empty( $cart_item['variation_id'] ) ) {
+				wp_send_json_error( null, 400 );
+			}
+
+			$variation_id = $attributes ? $variation_id : 0;
+		}
+
 		$orderable_fields = self::get_orderable_fields( empty( $cart_item ) ? $product_id : $cart_item['product_id'] );
 
 		if ( is_wp_error( $orderable_fields ) ) {
@@ -124,7 +140,7 @@ class Orderable_Drawer_Ajax {
 		// If the same data is sent (i.e. there is nothing to udpate), return early.
 		if (
 			WC()->cart->generate_cart_id(
-				$product_id,
+				$cart_item['product_id'],
 				$variation_id,
 				empty( $attributes ) ? array( false ) : $attributes,
 				empty( $orderable_fields ) ? array() : array( 'orderable_fields' => $orderable_fields )
@@ -153,6 +169,8 @@ class Orderable_Drawer_Ajax {
 	 * @return array.
 	 */
 	protected static function get_attributes() {
+		check_ajax_referer( 'orderable_ajax', 'nonce' );
+
 		if ( empty( $_POST['attributes'] ) ) {
 			return array();
 		}
@@ -203,6 +221,7 @@ class Orderable_Drawer_Ajax {
 	 * @return array|null The add-on fields to store on the cart item, or null when none were posted.
 	 */
 	protected static function get_unvalidated_orderable_fields() {
+		check_ajax_referer( 'orderable_ajax', 'nonce' );
 
 		if (
 			! class_exists( 'Orderable_Addons_Pro_Field_Groups' ) ||

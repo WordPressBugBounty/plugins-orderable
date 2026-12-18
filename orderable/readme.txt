@@ -2,9 +2,9 @@
 Contributors: orderable
 Tags: restaurant, food ordering, food menu, food delivery, restaurant menu
 Requires at least: 5.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.21.2.1
+Stable tag: 1.21.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -207,6 +207,10 @@ Great question. While we haven't tested every WordPress theme, Orderable was des
 Glad you asked! [Orderable Pro](https://orderable.com/?utm_source=orderable&utm_medium=wp.org&utm_campaign=readme) is an optional add-on to Orderable that adds additional revenue increasing features.
 
 == Changelog ==
+**v1.21.3** (17 Dec 2026)
+[fix] Prevented unexpected data from being saved on cart items added through the add to cart request or edited in the cart drawer
+[fix] Corrected the stock check when changing a cart drawer quantity so it uses the product of the cart item
+
 **v1.21.2.1** (03 Dec 2026)
 [fix] Onboarding wizard actions and the onboarding settings save now require a valid nonce and the manage options capability
 [fix] The onboarding WooCommerce fields request, settings import and export, Live Order View updates, review notice, location saving and receipt layout duplication now check nonces and capabilities

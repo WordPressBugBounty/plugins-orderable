@@ -28,8 +28,8 @@ class Orderable_Ajax {
 	/**
 	 * Add ajax methods helper.
 	 *
-	 * @param array         $methods
-	 * @param object|string $class
+	 * @param array         $methods Method names, each with whether it is also available to logged out visitors.
+	 * @param object|string $class   Class name or object that holds the methods.
 	 */
 	public static function add_ajax_methods( $methods, $class ) {
 		if ( empty( $methods ) ) {
@@ -234,7 +234,7 @@ class Orderable_Ajax {
 		$passed_validation = apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, $quantity );
 		$product_status    = get_post_status( $product_id );
 		$attributes        = empty( $_POST['attributes'] ) ? array() : (array) json_decode( sanitize_text_field( wp_unslash( $_POST['attributes'] ) ), true );
-		$attributes        = array_map( 'wp_unslash', array_filter( $attributes ) );
+		$attributes        = self::get_valid_variation_attributes( $product_id, $variation_id, $attributes );
 
 		if ( $passed_validation && false !== WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $attributes ) && 'publish' === $product_status ) {
 			do_action( 'woocommerce_ajax_added_to_cart', $product_id );
@@ -243,6 +243,58 @@ class Orderable_Ajax {
 		ob_end_clean();
 
 		WC_AJAX::get_refreshed_fragments();
+	}
+
+	/**
+	 * Get the variation attributes that belong to the variation of the product.
+	 *
+	 * Attributes are only accepted for a variation of a variable product, and only
+	 * for the attribute keys and values that product defines. Anything else is
+	 * dropped, as WooCommerce saves whatever it is given as order item meta.
+	 *
+	 * @since 1.21.3
+	 *
+	 * @param int   $product_id   Product ID.
+	 * @param int   $variation_id Variation ID.
+	 * @param array $attributes   Submitted attributes.
+	 *
+	 * @return array
+	 */
+	public static function get_valid_variation_attributes( $product_id, $variation_id, $attributes ) {
+		if ( ! $variation_id || ! $attributes || ! is_array( $attributes ) ) {
+			return array();
+		}
+
+		$product   = wc_get_product( $product_id );
+		$variation = wc_get_product( $variation_id );
+
+		if ( ! $product || ! Orderable_Helpers::is_variable_product( $product->get_type() ) || ! $variation || $variation->get_parent_id() !== $product->get_id() ) {
+			return array();
+		}
+
+		$allowed_options = array();
+
+		foreach ( $product->get_variation_attributes() as $name => $options ) {
+			$allowed_options[ 'attribute_' . sanitize_title( $name ) ] = array_map( 'strval', $options );
+		}
+
+		$valid = array();
+
+		foreach ( wc_get_product_variation_attributes( $variation->get_id() ) as $key => $fixed_value ) {
+			if ( '' !== $fixed_value ) {
+				$valid[ $key ] = $fixed_value;
+
+				continue;
+			}
+
+			$submitted = isset( $attributes[ $key ] ) && is_scalar( $attributes[ $key ] ) ? (string) $attributes[ $key ] : '';
+
+			if ( '' !== $submitted && in_array( $submitted, $allowed_options[ $key ] ?? array(), true ) ) {
+				$valid[ $key ] = $submitted;
+			}
+		}
+
+		return $valid;
 	}
 
 	/**

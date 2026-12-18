@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24 22:27+0000\n"
+"POT-Creation-Date: 2026-12-03 18:34+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -31,24 +31,24 @@ msgstr ""
 msgid "Dismiss Notice"
 msgstr ""
 
-#: inc/class-ajax.php:296, inc/class-settings.php:409
+#: inc/class-ajax.php:304, inc/class-settings.php:419
 msgid "Country / State"
 msgstr ""
 
 #. translators: %1$s - number of orders.
-#: inc/class-ask-review.php:132
+#: inc/class-ask-review.php:145
 msgid "You have processed %1$s+ orders with Orderable 🥳"
 msgstr ""
 
-#: inc/class-ask-review.php:136
+#: inc/class-ask-review.php:149
 msgid "You have been using Orderable for a while. If you are enjoying Orderable, please help us by leaving a review on WordPress.org"
 msgstr ""
 
-#: inc/class-ask-review.php:139
+#: inc/class-ask-review.php:152
 msgid "Rate Now"
 msgstr ""
 
-#: inc/class-ask-review.php:140
+#: inc/class-ask-review.php:153
 msgid "Dismiss Forever"
 msgstr ""
 
@@ -189,11 +189,11 @@ msgstr ""
 msgid "Out of Stock"
 msgstr ""
 
-#: inc/class-products.php:466, inc/modules/order-reminders/class-order-reminders.php:631
+#: inc/class-products.php:466, inc/modules/order-reminders/class-order-reminders.php:672
 msgid "Update"
 msgstr ""
 
-#: inc/class-products.php:488, inc/modules/order-reminders/class-order-reminders.php:650, inc/modules/location/templates/zones/delivery-zones-modal-add-existing.php:86, inc/modules/location/templates/zones/delivery-zones-modal-add-update.php:105
+#: inc/class-products.php:488, inc/modules/order-reminders/class-order-reminders.php:691, inc/modules/location/templates/zones/delivery-zones-modal-add-existing.php:86, inc/modules/location/templates/zones/delivery-zones-modal-add-update.php:105
 msgid "Cancel"
 msgstr ""
 
@@ -274,167 +274,167 @@ msgstr ""
 msgid "Set the product price font size in pixels."
 msgstr ""
 
-#: inc/class-settings.php:369
+#: inc/class-settings.php:379
 msgid "Installing..."
 msgstr ""
 
-#: inc/class-settings.php:371
+#: inc/class-settings.php:381
 msgid "WooCommerce"
 msgstr ""
 
-#: inc/class-settings.php:384
+#: inc/class-settings.php:394
 msgid "Business Name"
 msgstr ""
 
-#: inc/class-settings.php:391
+#: inc/class-settings.php:401
 msgid "Address line 1"
 msgstr ""
 
-#: inc/class-settings.php:397
+#: inc/class-settings.php:407
 msgid "Address line 2"
 msgstr ""
 
-#: inc/class-settings.php:403
+#: inc/class-settings.php:413
 msgid "City"
 msgstr ""
 
-#: inc/class-settings.php:416
+#: inc/class-settings.php:426
 msgid "Postcode / ZIP"
 msgstr ""
 
-#: inc/class-settings.php:422
+#: inc/class-settings.php:432
 msgid "Business Email"
 msgstr ""
 
-#: inc/class-settings.php:430
+#: inc/class-settings.php:440
 msgid "Please keep me up to date via email on new Orderable training and features"
 msgstr ""
 
-#: inc/class-settings.php:443
+#: inc/class-settings.php:453
 msgid "Which services do you offer?"
 msgstr ""
 
-#: inc/class-settings.php:447, inc/modules/services/class-services.php:115, inc/modules/location/zones/class-location-zones.php:72, inc/modules/location/admin/meta-boxes/class-location-holidays-meta-box.php:377, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:110, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:113, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:307
+#: inc/class-settings.php:457, inc/modules/services/class-services.php:115, inc/modules/location/zones/class-location-zones.php:72, inc/modules/location/admin/meta-boxes/class-location-holidays-meta-box.php:377, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:110, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:113, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:307
 msgid "Delivery"
 msgstr ""
 
-#: inc/class-settings.php:448, inc/modules/services/class-services.php:114, inc/modules/location/zones/class-location-zones.php:84, inc/modules/location/admin/meta-boxes/class-location-holidays-meta-box.php:388, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:127, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:130, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:316
+#: inc/class-settings.php:458, inc/modules/services/class-services.php:114, inc/modules/location/zones/class-location-zones.php:84, inc/modules/location/admin/meta-boxes/class-location-holidays-meta-box.php:388, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:127, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:130, inc/modules/location/admin/meta-boxes/class-location-store-services-meta-box.php:316
 msgid "Pickup"
 msgstr ""
 
-#: inc/class-settings.php:453
+#: inc/class-settings.php:463
 msgid "Which days of the week are you open?"
 msgstr ""
 
-#: inc/class-settings.php:457, inc/modules/timings/class-timings.php:60
+#: inc/class-settings.php:467, inc/modules/timings/class-timings.php:60
 msgid "Monday"
 msgstr ""
 
-#: inc/class-settings.php:458, inc/modules/timings/class-timings.php:61
+#: inc/class-settings.php:468, inc/modules/timings/class-timings.php:61
 msgid "Tuesday"
 msgstr ""
 
-#: inc/class-settings.php:459, inc/modules/timings/class-timings.php:62
+#: inc/class-settings.php:469, inc/modules/timings/class-timings.php:62
 msgid "Wednesday"
 msgstr ""
 
-#: inc/class-settings.php:460, inc/modules/timings/class-timings.php:63
+#: inc/class-settings.php:470, inc/modules/timings/class-timings.php:63
 msgid "Thursday"
 msgstr ""
 
-#: inc/class-settings.php:461, inc/modules/timings/class-timings.php:64
+#: inc/class-settings.php:471, inc/modules/timings/class-timings.php:64
 msgid "Friday"
 msgstr ""
 
-#: inc/class-settings.php:462, inc/modules/timings/class-timings.php:65
+#: inc/class-settings.php:472, inc/modules/timings/class-timings.php:65
 msgid "Saturday"
 msgstr ""
 
-#: inc/class-settings.php:463, inc/modules/timings/class-timings.php:59
+#: inc/class-settings.php:473, inc/modules/timings/class-timings.php:59
 msgid "Sunday"
 msgstr ""
 
-#: inc/class-settings.php:468
+#: inc/class-settings.php:478
 msgid "What are your normal opening hours?"
 msgstr ""
 
-#: inc/class-settings.php:600
+#: inc/class-settings.php:622
 msgid "Local"
 msgstr ""
 
-#: inc/class-settings.php:722
+#: inc/class-settings.php:744
 msgid "From:"
 msgstr ""
 
-#: inc/class-settings.php:738
+#: inc/class-settings.php:760
 msgid "To:"
 msgstr ""
 
-#: inc/class-settings.php:764, inc/class-settings.php:784
+#: inc/class-settings.php:786, inc/class-settings.php:806
 msgid "Visibility"
 msgstr ""
 
-#: inc/class-settings.php:766, inc/class-settings.php:788, inc/modules/receipt-layouts/class-receipt-layouts.php:1094
+#: inc/class-settings.php:788, inc/class-settings.php:810, inc/modules/receipt-layouts/class-receipt-layouts.php:1100
 msgid "Default"
 msgstr ""
 
-#: inc/class-settings.php:767, inc/class-settings.php:789
+#: inc/class-settings.php:789, inc/class-settings.php:811
 msgid "Hidden"
 msgstr ""
 
-#: inc/class-settings.php:769, inc/class-settings.php:791
+#: inc/class-settings.php:791, inc/class-settings.php:813
 msgid "Choose whether to hide (on the frontend) this category archive and all single product pages within this category. Hiding them is recommended if using this category in the Orderable menu shortcode."
 msgstr ""
 
-#: inc/class-settings.php:895
+#: inc/class-settings.php:917
 msgid "Get Help"
 msgstr ""
 
-#: inc/class-settings.php:899
+#: inc/class-settings.php:921
 msgid "Request Feature"
 msgstr ""
 
-#: inc/class-settings.php:903
+#: inc/class-settings.php:925
 msgid "View Docs"
 msgstr ""
 
-#: inc/class-settings.php:927
+#: inc/class-settings.php:949
 msgid "Set Up Your Location"
 msgstr ""
 
-#: inc/class-settings.php:929
+#: inc/class-settings.php:951
 msgid "Configure your location's opening hours, delivery/pickup schedule, and holidays."
 msgstr ""
 
-#: inc/class-settings.php:930, inc/class-settings.php:946, inc/class-settings.php:961
+#: inc/class-settings.php:952, inc/class-settings.php:968, inc/class-settings.php:983
 msgid "Learn more"
 msgstr ""
 
-#: inc/class-settings.php:943, inc/modules/layouts/class-layouts.php:93, inc/modules/layouts/class-layouts.php:98
+#: inc/class-settings.php:965, inc/modules/layouts/class-layouts.php:93, inc/modules/layouts/class-layouts.php:98
 msgid "Product Layouts"
 msgstr ""
 
-#: inc/class-settings.php:945
+#: inc/class-settings.php:967
 msgid "Use the Layout Builder to create a product list based on category. Embed your layout using the shortcode or block."
 msgstr ""
 
-#: inc/class-settings.php:958, inc/modules/live-view/class-live-view.php:300, inc/modules/live-view/class-live-view.php:300
+#: inc/class-settings.php:980, inc/modules/live-view/class-live-view.php:306, inc/modules/live-view/class-live-view.php:306
 msgid "Live Order View"
 msgstr ""
 
-#: inc/class-settings.php:960
+#: inc/class-settings.php:982
 msgid "Use the Live Order View to get notified and manage orders in real time."
 msgstr ""
 
-#: inc/class-settings.php:1006, inc/modules/drawer/templates/drawer.php:20
+#: inc/class-settings.php:1028, inc/modules/drawer/templates/drawer.php:20
 msgid "Close"
 msgstr ""
 
-#: inc/class-settings.php:1007
+#: inc/class-settings.php:1029
 msgid "Next"
 msgstr ""
 
-#: inc/class-settings.php:1008
+#: inc/class-settings.php:1030
 msgid "Skip"
 msgstr ""
 
@@ -637,27 +637,27 @@ msgstr ""
 msgid "This is where you can create product layouts and customize their settings. Save your layouts here and reuse them later using the block editor, shortcode (great for page builders), or PHP snippet."
 msgstr ""
 
-#: inc/modules/live-view/class-live-view.php:255
+#: inc/modules/live-view/class-live-view.php:261
 msgid "Enable Live View"
 msgstr ""
 
-#: inc/modules/live-view/class-live-view.php:260
+#: inc/modules/live-view/class-live-view.php:266
 msgid "Exit Live View"
 msgstr ""
 
-#: inc/modules/live-view/class-live-view.php:261
+#: inc/modules/live-view/class-live-view.php:267
 msgid "Unmute"
 msgstr ""
 
-#: inc/modules/live-view/class-live-view.php:261
+#: inc/modules/live-view/class-live-view.php:267
 msgid "Mute"
 msgstr ""
 
-#: inc/modules/live-view/class-live-view.php:342
+#: inc/modules/live-view/class-live-view.php:348
 msgid "order_manager"
 msgstr ""
 
-#: inc/modules/live-view/class-live-view.php:342
+#: inc/modules/live-view/class-live-view.php:348
 msgid "Order Manager"
 msgstr ""
 
@@ -699,86 +699,86 @@ msgstr ""
 msgid "Order Date Reminder (Order #%d)"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:542, inc/modules/order-reminders/class-order-reminders.php:780
+#: inc/modules/order-reminders/class-order-reminders.php:583, inc/modules/order-reminders/class-order-reminders.php:821
 msgid "Choose your order date"
 msgstr ""
 
 #. translators: %s Service type.
-#: inc/modules/order-reminders/class-order-reminders.php:572, inc/modules/timings/class-timings-checkout.php:66, inc/modules/timings/class-timings-checkout.php:49, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:29
+#: inc/modules/order-reminders/class-order-reminders.php:613, inc/modules/timings/class-timings-checkout.php:66, inc/modules/timings/class-timings-checkout.php:49, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:29
 msgid "%s Date"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:581, inc/modules/timings/class-timings-checkout.php:73, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:118
+#: inc/modules/order-reminders/class-order-reminders.php:622, inc/modules/timings/class-timings-checkout.php:73, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:118
 msgid "Select a date..."
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:583, inc/modules/order-reminders/class-order-reminders.php:614, inc/modules/timings/class-timings-checkout.php:75, inc/modules/timings/class-timings-checkout.php:99, inc/modules/checkout/blocks/order-date/class-checkout-order-date-blocks-integration.php:149, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:77, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:108
+#: inc/modules/order-reminders/class-order-reminders.php:624, inc/modules/order-reminders/class-order-reminders.php:655, inc/modules/timings/class-timings-checkout.php:75, inc/modules/timings/class-timings-checkout.php:99, inc/modules/checkout/blocks/order-date/class-checkout-order-date-blocks-integration.php:149, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:77, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:108
 msgid "As soon as possible"
 msgstr ""
 
 #. translators: %s Service type.
 #. translators: %s - service type label, e.g. "Delivery" or "Pickup".
-#: inc/modules/order-reminders/class-order-reminders.php:602, inc/modules/timings/class-timings-checkout.php:89
+#: inc/modules/order-reminders/class-order-reminders.php:643, inc/modules/timings/class-timings-checkout.php:89
 msgid "%s Time"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:612, inc/modules/timings/class-timings-checkout.php:97, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:88
+#: inc/modules/order-reminders/class-order-reminders.php:653, inc/modules/timings/class-timings-checkout.php:97, inc/modules/checkout/blocks/order-date/class-checkout-order-date-extend-store-api.php:88
 msgid "Select a time..."
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:678
+#: inc/modules/order-reminders/class-order-reminders.php:719
 msgid "Order Reminders"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:685
+#: inc/modules/order-reminders/class-order-reminders.php:726
 msgid "Order Date Time Reminder Settings"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:691
+#: inc/modules/order-reminders/class-order-reminders.php:732
 msgid "Enable Reminders"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:692
+#: inc/modules/order-reminders/class-order-reminders.php:733
 msgid "Turn on email reminders for customers who have not selected the order date/time during checkout.<br><br>Especially helpful for orders placed with express checkout payment methods like Google Pay, Apple Pay, and PayPal Express checkout."
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:697
+#: inc/modules/order-reminders/class-order-reminders.php:738
 msgid "Reminder Frequency Duration"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:698
+#: inc/modules/order-reminders/class-order-reminders.php:739
 msgid "Set the frequency for sending automated email reminders to customers."
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:705
+#: inc/modules/order-reminders/class-order-reminders.php:746
 msgid "Maximum Number of Reminders"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:706
+#: inc/modules/order-reminders/class-order-reminders.php:747
 msgid "Set the maximum number of email reminders sent to each customer."
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:712
+#: inc/modules/order-reminders/class-order-reminders.php:753
 msgid "Email Text"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:713
+#: inc/modules/order-reminders/class-order-reminders.php:754
 msgid "Customize the content of the email reminder.<br><br>Available placeholders: {SITE_NAME}, {ORDER_ID}, {ORDER_NUMBER}, {ORDER_DATE_TIME}, {CUSTOMER_NAME}, {CUSTOMER_EMAIL}, {CUSTOMER_ADDRESS}, {CUSTOMER_PHONE}, {NOTE}, {CART_ITEMS}, {THANKYOU_URL} "
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:740
+#: inc/modules/order-reminders/class-order-reminders.php:781
 msgid "Minute(s)"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:741
+#: inc/modules/order-reminders/class-order-reminders.php:782
 msgid "Hour(s)"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:742
+#: inc/modules/order-reminders/class-order-reminders.php:783
 msgid "Day(s)"
 msgstr ""
 
-#: inc/modules/order-reminders/class-order-reminders.php:784
+#: inc/modules/order-reminders/class-order-reminders.php:825
 msgid "Select a date"
 msgstr ""
 
@@ -815,103 +815,107 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1023
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1025
 msgid "It's not possible to duplicate this receipt layout"
 msgstr ""
 
 #. translators: %s - Receipt Layout type.
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1030
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1032
 msgid "No %s to duplicate has been supplied!"
 msgstr ""
 
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1043
+msgid "Sorry, you are not allowed to duplicate this receipt layout."
+msgstr ""
+
 #. translators: %1$s: Receipt Layout type; %2$d: Receipt Layout ID
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1046
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1052
 msgid "%1$s creation failed, could not find original post: %2$d"
 msgstr ""
 
 #. translators: %s contains the name of the original post.
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1055
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1061
 msgid "%s (Copy)"
 msgstr ""
 
 #. translators: %s - Receipt Layout type.
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1067
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1073
 msgid "%s creation failed"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1108
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1114
 msgid "Print Order"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1362
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1368
 msgid "Printing"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1369
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1375
 msgid "Printing Settings"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1375
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1381
 msgid "Default layout"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1376
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1382
 msgid "Select the default receipt layout when printing an order."
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1382
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1388
 msgid "Default font size"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1383
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1389
 msgid "Set the default font size for text across the entire layout."
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1389
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1395
 msgid "Maximum preview width"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1390
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1396
 msgid "Enforces a max width in the editor and in the generated preview."
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1401
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1407
 msgid "Compatibility"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1407
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1413
 msgid "Enable with BizPrint"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1408
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1414
 msgid "By default, Receipt Layouts is disabled when BizPrint is enabled. Check this field if you want to run both together."
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1499
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1505
 msgid "No receipt layouts created"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1507
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1513
 msgid "Select..."
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1625
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1631
 msgid "Point"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1626
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1632
 msgid "Pixel"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1627
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1633
 msgid "Centimeters"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1628
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1634
 msgid "Inches"
 msgstr ""
 
-#: inc/modules/receipt-layouts/class-receipt-layouts.php:1629
+#: inc/modules/receipt-layouts/class-receipt-layouts.php:1635
 msgid "Millimeters"
 msgstr ""
 
